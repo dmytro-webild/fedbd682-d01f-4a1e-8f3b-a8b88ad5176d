@@ -4,13 +4,12 @@ import { useSiteForm } from "@/components/kit/submitForm";
 import { Mail, Globe, Send, CheckCircle2, AlertCircle } from "lucide-react";
 
 type ContactSpotlightRoomProps = {
-  label: string;
-  title: string;
-  description: string;
-  email: string;
-  cta: { text: string; href: string };
-  roomSrc: string;
-  roomAlt: string;
+  label?: string;
+  title?: string;
+  description?: string;
+  email?: string;
+  roomSrc?: string;
+  roomAlt?: string;
 };
 
 const SPOT_FLOOR = 0.3;
@@ -18,7 +17,14 @@ const SPOT_STOPS = [0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.7, 1];
 const SPOT_FOLLOW = 0.16;
 const spotFactor = (t: number) => SPOT_FLOOR + (1 - SPOT_FLOOR) * Math.pow(1 - Math.min(1, t), 4);
 
-const ContactSpotlightRoom = ({ label, title, description, email, roomSrc, roomAlt }: ContactSpotlightRoomProps) => {
+const ContactSpotlightRoom = ({
+  label = "CONTACT WEBFINITY",
+  title = "Initiate a Project",
+  description = "Discuss your project with Webfinity.",
+  email = "hello@webfinity.com",
+  roomSrc = "https://storage.googleapis.com/webild/default/templates/web-design-studio/contact/studio.webp",
+  roomAlt = "Dark minimalist agency studio with metallic desk and warm ambient lighting",
+}: ContactSpotlightRoomProps) => {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const form = useSiteForm();
@@ -152,12 +158,12 @@ const ContactSpotlightRoom = ({ label, title, description, email, roomSrc, roomA
 
         {/* Two-Column Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left Column: Direct Contact Info (Strict brief requirements) */}
+          {/* Left Column: Direct Contact Info */}
           <div className="lg:col-span-5 bg-black/60 backdrop-blur-xl border border-white/15 p-8 rounded-2xl space-y-8">
             <div>
               <h3 className="font-serif text-xl font-semibold text-white mb-2">Direct Inquiry</h3>
               <p className="text-xs text-white/60 leading-relaxed">
-                Reach out to discuss new web design, development, redesign, or maintenance projects.
+                Reach out to discuss new web design, development, redesign, or maintenance projects with Webfinity.
               </p>
             </div>
 
@@ -201,9 +207,9 @@ const ContactSpotlightRoom = ({ label, title, description, email, roomSrc, roomA
 
           {/* Right Column: Interactive Form */}
           <div className="lg:col-span-7 bg-black/60 backdrop-blur-xl border border-white/15 p-8 rounded-2xl">
-            <h3 className="font-serif text-xl font-semibold text-white mb-2">Start a Conversation</h3>
+            <h3 className="font-serif text-xl font-semibold text-white mb-2 font-mono uppercase text-xs tracking-widest text-accent">Submit Your Inquiry</h3>
             <p className="text-xs text-white/60 mb-6 leading-relaxed">
-              Tell us about your project requirements and expected timeline. We reply within one business day.
+              Fill in your project details below. Webfinity will review your request and get back to you promptly.
             </p>
 
             <form onSubmit={form.onSubmit} className="space-y-4">
@@ -216,17 +222,16 @@ const ContactSpotlightRoom = ({ label, title, description, email, roomSrc, roomA
                     type="text"
                     name="name"
                     required
-                    placeholder="Jane Doe"
+                    placeholder="John Smith"
                     className="w-full bg-white/5 border border-white/15 rounded-lg px-4 py-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-accent transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-white/60 mb-1 font-mono">Business Email *</label>
+                  <label className="block text-xs uppercase tracking-wider text-white/60 mb-1 font-mono">Business Name</label>
                   <input
-                    type="email"
-                    name="email"
-                    required
-                    placeholder="jane@company.com"
+                    type="text"
+                    name="businessName"
+                    placeholder="Acme Corp"
                     className="w-full bg-white/5 border border-white/15 rounded-lg px-4 py-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-accent transition-colors"
                   />
                 </div>
@@ -234,37 +239,73 @@ const ContactSpotlightRoom = ({ label, title, description, email, roomSrc, roomA
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-white/60 mb-1 font-mono">Company / Business</label>
+                  <label className="block text-xs uppercase tracking-wider text-white/60 mb-1 font-mono">Email *</label>
                   <input
-                    type="text"
-                    name="company"
-                    placeholder="Acme Enterprise"
+                    type="email"
+                    name="email"
+                    required
+                    placeholder="john@company.com"
                     className="w-full bg-white/5 border border-white/15 rounded-lg px-4 py-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-accent transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-white/60 mb-1 font-mono">Service Required *</label>
+                  <label className="block text-xs uppercase tracking-wider text-white/60 mb-1 font-mono">Country</label>
+                  <input
+                    type="text"
+                    name="country"
+                    placeholder="United States, France, etc."
+                    className="w-full bg-white/5 border border-white/15 rounded-lg px-4 py-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-accent transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-white/60 mb-1 font-mono">Industry</label>
+                  <input
+                    type="text"
+                    name="industry"
+                    placeholder="e.g. Healthcare, Tech"
+                    className="w-full bg-white/5 border border-white/15 rounded-lg px-4 py-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-accent transition-colors"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-white/60 mb-1 font-mono">Website Type</label>
                   <select
-                    name="service"
-                    required
-                    className="w-full bg-[#121218] border border-white/15 rounded-lg px-4 py-3 text-xs text-white focus:outline-none focus:border-accent transition-colors"
+                    name="websiteType"
+                    className="w-full bg-[#121218] border border-white/15 rounded-lg px-3 py-3 text-xs text-white focus:outline-none focus:border-accent transition-colors"
                   >
-                    <option value="Web Design">Web Design & Art Direction</option>
-                    <option value="Custom Development">Custom Web Development</option>
-                    <option value="Website Redesign">Website Redesign & Optimization</option>
-                    <option value="E-Commerce">E-Commerce Engineering</option>
-                    <option value="Maintenance">Ongoing Maintenance & Support</option>
+                    <option value="Business Website">Business Website</option>
+                    <option value="Restaurant">Restaurant</option>
+                    <option value="Hotel & Hospitality">Hotel & Hospitality</option>
+                    <option value="E-commerce">E-commerce</option>
+                    <option value="Professional Services">Professional Services</option>
+                    <option value="Redesign">Redesign</option>
+                    <option value="Landing Page">Landing Page</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-white/60 mb-1 font-mono">Preferred Package</label>
+                  <select
+                    name="package"
+                    className="w-full bg-[#121218] border border-white/15 rounded-lg px-3 py-3 text-xs text-white focus:outline-none focus:border-accent transition-colors"
+                  >
+                    <option value="Starter">Starter</option>
+                    <option value="Professional">Professional</option>
+                    <option value="Premium">Premium</option>
+                    <option value="Not sure">Not sure</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs uppercase tracking-wider text-white/60 mb-1 font-mono">Project Scope & Details *</label>
+                <label className="block text-xs uppercase tracking-wider text-white/60 mb-1 font-mono">Project Description *</label>
                 <textarea
-                  name="message"
+                  name="projectDescription"
                   required
                   rows={4}
-                  placeholder="Describe your business goals, target launch timeline, and key requirements..."
+                  placeholder="Describe your project requirements, goals, timeline, or any specific details..."
                   className="w-full bg-white/5 border border-white/15 rounded-lg px-4 py-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-accent transition-colors resize-none"
                 />
               </div>
@@ -272,14 +313,14 @@ const ContactSpotlightRoom = ({ label, title, description, email, roomSrc, roomA
               {form.status === "sent" ? (
                 <div className="p-4 bg-emerald-950/80 border border-emerald-500/50 rounded-lg text-xs text-emerald-200 flex items-center gap-2">
                   <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0" />
-                  <span>Thank you! Your project inquiry has been received. Our team will respond shortly.</span>
+                  <span>Thank you! Your project request has been submitted to Webfinity. We will contact you shortly.</span>
                 </div>
               ) : (
                 <>
                   {form.status === "error" && (
                     <div className="p-3 bg-red-950/80 border border-red-500/50 rounded-lg text-xs text-red-200 flex items-center gap-2">
                       <AlertCircle className="h-4 w-4 text-red-400 shrink-0" />
-                      <span>{form.error || "Failed to send message. Please try again."}</span>
+                      <span>{form.error || "Failed to submit request. Please try again."}</span>
                     </div>
                   )}
                   <button
@@ -287,7 +328,7 @@ const ContactSpotlightRoom = ({ label, title, description, email, roomSrc, roomA
                     disabled={form.status === "sending"}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-accent px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-black transition-transform duration-200 hover:scale-[1.02] disabled:opacity-50"
                   >
-                    {form.status === "sending" ? "Sending..." : "Submit Project Inquiry"}
+                    {form.status === "sending" ? "Submitting..." : "Submit Your Project"}
                     <Send className="h-3.5 w-3.5" />
                   </button>
                 </>

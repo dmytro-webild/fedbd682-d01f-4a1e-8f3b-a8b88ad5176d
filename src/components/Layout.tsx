@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Outlet, Link, useLocation } from "react-router-dom";
-import { Phone, Mail, Globe, Menu, X, ArrowUpRight } from "lucide-react";
+import { Phone, Mail, Globe, Menu, X, ChevronDown } from "lucide-react";
 
 export function WebfinityLogo({ className = "h-8" }: { className?: string }) {
   return (
@@ -20,47 +20,143 @@ export function WebfinityLogo({ className = "h-8" }: { className?: string }) {
 
 export default function Layout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [moreDropdownOpen, setMoreDropdownOpen] = useState(false);
   const location = useLocation();
 
-  const isHome = location.pathname === "/";
+  const primaryNavLinks = [
+    { label: "Services", href: "/services" },
+    { label: "Website Designs", href: "/website-designs" },
+    { label: "Pricing", href: "/pricing" },
+    { label: "Care Plans", href: "/care-plans" },
+    { label: "Process", href: "/process" },
+    { label: "About", href: "/about" },
+    { label: "FAQ", href: "/faq" },
+    { label: "Contact", href: "/contact" },
+  ];
 
-  const navLinks = [
-    { label: "Services", href: isHome ? "#services" : "/#services" },
-    { label: "Selected Work", href: isHome ? "#work" : "/#work" },
-    { label: "Process", href: isHome ? "#process" : "/#process" },
-    { label: "Contact", href: isHome ? "#contact" : "/#contact" },
+  const secondaryNavLinks = [
+    { label: "Industries", href: "/industries" },
+    { label: "Why a Website", href: "/why-a-website" },
+  ];
+
+  const allPageLinks = [
+    { label: "Home", href: "/" },
+    { label: "Services", href: "/services" },
+    { label: "Website Designs", href: "/website-designs" },
+    { label: "Pricing", href: "/pricing" },
+    { label: "Care Plans & Domain", href: "/care-plans" },
+    { label: "Process", href: "/process" },
+    { label: "Industries", href: "/industries" },
+    { label: "Why a Website", href: "/why-a-website" },
+    { label: "About", href: "/about" },
+    { label: "FAQ", href: "/faq" },
+    { label: "Contact", href: "/contact" },
+  ];
+
+  const legalLinks = [
+    { label: "Terms & Conditions", href: "/terms" },
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Refund & Cancellation Policy", href: "/refund-policy" },
   ];
 
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground selection:bg-accent selection:text-accent-foreground font-sans">
       {/* Header / Navbar */}
-      <header data-webild-section="Header" className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/40">
+      <header data-webild-section="Header" className="fixed top-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/40">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <Link to="/" className="transition-opacity hover:opacity-90">
             <WebfinityLogo />
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
+          <nav className="hidden xl:flex items-center gap-6">
+            {primaryNavLinks.map((link) => {
+              const active = location.pathname === link.href;
+              return (
+                <Link
+                  key={link.label}
+                  to={link.href}
+                  className={`text-[11px] uppercase tracking-[0.16em] transition-colors ${
+                    active ? "text-accent font-semibold" : "text-foreground/75 hover:text-accent"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+
+            {/* Dropdown for More */}
+            <div className="relative">
+              <button
+                onClick={() => setMoreDropdownOpen(!moreDropdownOpen)}
+                onBlur={() => setTimeout(() => setMoreDropdownOpen(false), 200)}
+                className="flex items-center gap-1 text-[11px] uppercase tracking-[0.16em] text-foreground/75 hover:text-accent transition-colors focus:outline-none"
+              >
+                <span>More</span>
+                <ChevronDown className="h-3 w-3" />
+              </button>
+              {moreDropdownOpen && (
+                <div className="absolute right-0 mt-2 w-44 rounded-xl border border-border/60 bg-[#0c0c14] p-2 shadow-2xl backdrop-blur-xl">
+                  {secondaryNavLinks.map((link) => (
+                    <Link
+                      key={link.label}
+                      to={link.href}
+                      className="block px-3 py-2 text-xs text-foreground/80 hover:bg-accent/10 hover:text-accent rounded-lg transition-colors"
+                      onClick={() => setMoreDropdownOpen(false)}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          </nav>
+
+          {/* Medium Desktop Nav fallback for slightly smaller screens */}
+          <nav className="hidden md:flex xl:hidden items-center gap-4">
+            {primaryNavLinks.slice(0, 5).map((link) => (
+              <Link
                 key={link.label}
-                href={link.href}
-                className="text-xs uppercase tracking-[0.18em] text-foreground/70 transition-colors hover:text-accent"
+                to={link.href}
+                className="text-[10px] uppercase tracking-[0.14em] text-foreground/75 hover:text-accent transition-colors"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
+            <div className="relative">
+              <button
+                onClick={() => setMoreDropdownOpen(!moreDropdownOpen)}
+                onBlur={() => setTimeout(() => setMoreDropdownOpen(false), 200)}
+                className="flex items-center gap-1 text-[10px] uppercase tracking-[0.14em] text-foreground/75 hover:text-accent transition-colors focus:outline-none"
+              >
+                <span>Pages</span>
+                <ChevronDown className="h-3 w-3" />
+              </button>
+              {moreDropdownOpen && (
+                <div className="absolute right-0 mt-2 w-48 rounded-xl border border-border/60 bg-[#0c0c14] p-2 shadow-2xl backdrop-blur-xl">
+                  {[...primaryNavLinks.slice(5), ...secondaryNavLinks].map((link) => (
+                    <Link
+                      key={link.label}
+                      to={link.href}
+                      className="block px-3 py-2 text-xs text-foreground/80 hover:bg-accent/10 hover:text-accent rounded-lg transition-colors"
+                      onClick={() => setMoreDropdownOpen(false)}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           </nav>
 
           {/* CTA & Mobile Hamburger */}
           <div className="flex items-center gap-4">
-            <a
-              href={isHome ? "#contact" : "/#contact"}
+            <Link
+              to="/contact"
               className="hidden sm:inline-flex items-center justify-center rounded-full bg-foreground px-5 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-background transition-transform duration-200 hover:bg-accent hover:text-background hover:scale-105"
             >
               Start a Project
-            </a>
+            </Link>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden p-2 text-foreground/80 hover:text-foreground focus:outline-none"
@@ -74,16 +170,16 @@ export default function Layout() {
         {/* Mobile Menu Overlay */}
         {mobileMenuOpen && (
           <div className="md:hidden border-b border-border/40 bg-background/95 backdrop-blur-xl px-6 py-6 transition-all duration-300">
-            <nav className="flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <a
+            <nav className="flex flex-col gap-3">
+              {[...primaryNavLinks, ...secondaryNavLinks].map((link) => (
+                <Link
                   key={link.label}
-                  href={link.href}
+                  to={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-sm font-medium uppercase tracking-[0.2em] text-foreground/80 hover:text-accent py-2 border-b border-border/20"
+                  className="text-sm font-medium uppercase tracking-[0.18em] text-foreground/80 hover:text-accent py-1.5 border-b border-border/20"
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
               <div className="pt-4 flex flex-col gap-3 text-xs text-foreground/60">
                 <a href="mailto:hello@webfinity.com" className="flex items-center gap-2 hover:text-accent">
@@ -117,12 +213,12 @@ export default function Layout() {
       <footer className="border-t border-border/40 bg-[#050508] text-foreground/80 py-16 px-6">
         <div className="mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Column 1: Brand */}
-          <div className="md:col-span-5 flex flex-col gap-4">
+          <div className="md:col-span-4 flex flex-col gap-4">
             <Link to="/">
               <WebfinityLogo />
             </Link>
             <p className="text-sm text-foreground/60 max-w-sm mt-2 leading-relaxed">
-              Premium Websites. Built for Business. Custom digital solutions designed, engineered, and maintained for ambitious brands worldwide.
+              Premium Websites. Built for Business. Custom digital solutions designed, engineered, and maintained for businesses of all sizes worldwide.
             </p>
             <div className="flex items-center gap-2 text-xs text-accent mt-2 font-mono">
               <Globe className="h-3.5 w-3.5" />
@@ -130,8 +226,36 @@ export default function Layout() {
             </div>
           </div>
 
-          {/* Column 2: Contact Info (Strict per brief) */}
-          <div className="md:col-span-4 flex flex-col gap-3">
+          {/* Column 2: Navigation Links */}
+          <div className="md:col-span-3 flex flex-col gap-3">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Main Navigation</h4>
+            <ul className="flex flex-col gap-2 text-xs text-foreground/70 mt-1">
+              {allPageLinks.map((link) => (
+                <li key={link.href}>
+                  <Link to={link.href} className="hover:text-accent transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Legal & Governance Links */}
+          <div className="md:col-span-2 flex flex-col gap-3">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Legal Policies</h4>
+            <ul className="flex flex-col gap-2.5 text-xs text-foreground/70 mt-1">
+              {legalLinks.map((link) => (
+                <li key={link.href}>
+                  <Link to={link.href} className="hover:text-accent transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Contact Data */}
+          <div className="md:col-span-3 flex flex-col gap-3">
             <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Contact Data</h4>
             <div className="flex flex-col gap-2.5 text-xs text-foreground/75 mt-1">
               <a href="mailto:hello@webfinity.com" className="flex items-center gap-2 hover:text-accent transition-colors">
@@ -157,51 +281,6 @@ export default function Layout() {
                 </a>
               </div>
             </div>
-          </div>
-
-          {/* Column 3: Navigation & Legal Links */}
-          <div className="md:col-span-3 flex flex-col gap-3">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Navigation & Legal</h4>
-            <ul className="flex flex-col gap-2 text-xs text-foreground/70 mt-1">
-              <li>
-                <a href={isHome ? "#services" : "/#services"} className="hover:text-accent transition-colors">
-                  Services
-                </a>
-              </li>
-              <li>
-                <a href={isHome ? "#work" : "/#work"} className="hover:text-accent transition-colors">
-                  Selected Work
-                </a>
-              </li>
-              <li>
-                <a href={isHome ? "#process" : "/#process"} className="hover:text-accent transition-colors">
-                  Our Process
-                </a>
-              </li>
-              <li>
-                <a href={isHome ? "#contact" : "/#contact"} className="hover:text-accent transition-colors">
-                  Contact Us
-                </a>
-              </li>
-              <li className="pt-2 border-t border-border/30">
-                <Link to="/privacy" className="hover:text-accent transition-colors flex items-center justify-between">
-                  <span>Privacy Policy</span>
-                  <ArrowUpRight className="h-3 w-3 opacity-60" />
-                </Link>
-              </li>
-              <li>
-                <Link to="/terms" className="hover:text-accent transition-colors flex items-center justify-between">
-                  <span>Terms of Service</span>
-                  <ArrowUpRight className="h-3 w-3 opacity-60" />
-                </Link>
-              </li>
-              <li>
-                <Link to="/legal" className="hover:text-accent transition-colors flex items-center justify-between">
-                  <span>Legal Notice</span>
-                  <ArrowUpRight className="h-3 w-3 opacity-60" />
-                </Link>
-              </li>
-            </ul>
           </div>
         </div>
 
