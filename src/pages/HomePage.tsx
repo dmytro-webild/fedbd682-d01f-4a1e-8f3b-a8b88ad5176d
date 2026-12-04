@@ -9,7 +9,7 @@ export default function HomePage() {
     <>
       <div id="hero" data-webild-section="HeroScreenWell" data-webild-section-id="HeroScreenWell-1" data-section="hero" className="contents" data-scene>
         <HeroScreenWell
-          brand="Undertow Studio"
+          brand="WEBFINITY"
           screens={[
             "https://storage.googleapis.com/webild/default/templates/web-design-studio/wall/watch-maison.mp4",
             "https://storage.googleapis.com/webild/default/templates/web-design-studio/wall/car-showroom.mp4",
@@ -28,94 +28,94 @@ export default function HomePage() {
             "https://storage.googleapis.com/webild/default/templates/web-design-studio/wall/ecommerce-dark.mp4"
           ]}
           intro={{
-            title: "Undertow",
-            description: "A web design studio. We build websites people fall into."
+            title: "WEBFINITY",
+            description: "Premium Websites. Built for Business."
           }}
           chapters={[
             {
               index: "01",
-              title: "Every screen is a site we shipped.",
-              description: "Watches, cars, coffee, safaris, hotels. Every one of them is live.",
+              title: "Bespoke digital platforms built for enterprise goals.",
+              description: "Custom web design, robust engineering, and dedicated maintenance for ambitious companies across all industries.",
               from: 0.14,
               to: 0.32,
               align: "left"
             },
             {
               index: "02",
-              title: "Scroll faster. The walls keep up.",
-              description: "Dive and the screens spin with you. Climb back up and they turn the other way.",
+              title: "Refined aesthetics backed by high-performance tech.",
+              description: "Tailored user experiences designed to elevate brand authority and drive measurable business growth.",
               from: 0.36,
               to: 0.54,
               align: "right"
             },
             {
               index: "03",
-              title: "At the bottom, there's room for one more.",
-              description: "Yours.",
+              title: "Serving global clients across key international hubs.",
+              description: "Direct agency partnership serving businesses in the United States, France, Morocco, and worldwide.",
               from: 0.58,
               to: 0.72,
               align: "left"
             }
           ]}
           length={7}
-          scrollHint="Scroll to dive"
-          interactionHint="Hover to scatter · Drag to spin"
+          scrollHint="Scroll to Explore"
+          interactionHint="Hover to scatter · Drag to rotate"
         />
       </div>
 
       <div id="services" data-webild-section="ServicesParticleBento" data-webild-section-id="ServicesParticleBento-1" data-section="services" data-scene>
         <ServicesParticleBento
           label="Services"
-          title="What we build"
-          description="One studio for everything your site needs, from the first sketch to the thousandth visitor."
+          title="Bespoke Web Solutions"
+          description="Direct digital agency services designed, engineered, and maintained to elevate your business across all industries."
           items={[
             {
-              title: "Web design",
-              description: "Sites that look like nobody else's. Art direction, layouts and motion, designed screen by screen.",
+              title: "Bespoke Web Design",
+              description: "Tailored visual identity, art direction, and custom user interfaces crafted specifically for your business goals.",
               tags: [
-                "Art direction",
-                "UI design",
-                "Motion"
+                "Art Direction",
+                "UI/UX Design",
+                "Motion Design"
               ],
               icon: "browser"
             },
             {
-              title: "Development",
-              description: "Fast, accessible builds on modern stacks. Animations that hold sixty frames.",
+              title: "Custom Web Development",
+              description: "High-performance, secure web applications built on modern, scalable engineering standards.",
               tags: [
-                "Next.js",
-                "WebGL",
-                "CMS"
+                "TypeScript",
+                "Full-Stack",
+                "Performance Architecture"
               ],
               icon: "code"
             },
             {
-              title: "Brand identity",
-              description: "Names, logos, type and colour that carry from the homepage to the business card.",
+              title: "Website Redesign & Optimization",
+              description: "Modernize existing platforms with elevated design standards, refined UX, and conversion optimization.",
               tags: [
-                "Logo",
-                "Visual system",
-                "Guidelines"
+                "Brand Refresh",
+                "UX Optimization",
+                "Speed & SEO"
               ],
               icon: "nib"
             },
             {
-              title: "E-commerce",
-              description: "Stores built to sell. Product pages and checkouts that turn browsers into buyers.",
+              title: "E-Commerce Engineering",
+              description: "Tailored online storefronts designed for intuitive buyer journeys, security, and seamless checkouts.",
               tags: [
-                "Shopify",
-                "Checkout",
-                "Conversion"
+                "Custom Storefronts",
+                "Checkout UX",
+                "Analytics"
               ],
               icon: "bag"
             },
             {
-              title: "SEO & growth",
-              description: "Search, analytics and steady experiments so the site keeps earning after launch.",
+              title: "Maintenance & SLA Growth",
+              description: "Proactive technical maintenance, security monitoring, speed optimization, and ongoing enhancements.",
               tags: [
-                "SEO",
-                "Analytics",
-                "A/B testing"
+                "Security & SLA",
+                "Technical Support",
+                "Continuous Updates"
               ],
               icon: "growth"
             }
@@ -125,130 +125,130 @@ export default function HomePage() {
 
       <div id="work" data-webild-section="ProjectsCurvedReel" data-webild-section-id="ProjectsCurvedReel-1" data-section="gallery" data-scene>
         <ProjectsCurvedReel
-          label="Selected work"
-          linkText="View project"
+          label="Selected Work"
+          linkText="Explore Project"
           items={[
             {
               name: "Vauclair",
-              category: "Watchmaker",
+              category: "Luxury Horology & Craftsmanship",
               year: "2026",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/poster/watch-maison.jpg",
               videoSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/reel/watch-maison.mp4",
-              href: "#"
+              href: "#contact"
             },
             {
               name: "Showroom 911",
-              category: "Car dealer",
+              category: "Automotive Digital Platform",
               year: "2026",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/poster/car-showroom.jpg",
               videoSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/reel/car-showroom.mp4",
-              href: "#"
+              href: "#contact"
             },
             {
               name: "Weeby",
-              category: "Prebiotic soda",
+              category: "Consumer Product Brand",
               year: "2026",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/poster/prebiotic-soda.jpg",
               videoSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/reel/prebiotic-soda.mp4",
-              href: "#"
+              href: "#contact"
             },
             {
               name: "Funkel",
-              category: "Craft soda",
+              category: "Artisan Beverage House",
               year: "2025",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/poster/craft-soda.jpg",
               videoSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/reel/craft-soda.mp4",
-              href: "#"
+              href: "#contact"
             },
             {
               name: "Solenne",
-              category: "Seaside hotel",
+              category: "Boutique Hospitality Group",
               year: "2025",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/poster/seaside-hotel.jpg",
               videoSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/reel/seaside-hotel.mp4",
-              href: "#"
+              href: "#contact"
             },
             {
               name: "Keel",
-              category: "SaaS",
+              category: "Enterprise Software & SaaS",
               year: "2025",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/poster/saas-product.jpg",
               videoSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/reel/saas-product.mp4",
-              href: "#"
+              href: "#contact"
             },
             {
               name: "Stack Shack",
-              category: "Burger joint",
+              category: "Culinary Brand Network",
               year: "2025",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/poster/burger-restaurant.jpg",
               videoSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/reel/burger-restaurant.mp4",
-              href: "#"
+              href: "#contact"
             }
           ]}
         />
       </div>
 
-      <div id="testimonials" data-webild-section="TestimonialDragCarousel" data-webild-section-id="TestimonialDragCarousel-1" data-section="testimonial">
+      <div id="process" data-webild-section="TestimonialDragCarousel" data-webild-section-id="TestimonialDragCarousel-1" data-section="process">
         <TestimonialDragCarousel
-          label="Kind words"
-          title="Clients, in their words"
-          description="Founders and teams on what changed once their new site went live."
+          label="Our Approach"
+          title="Engineered for Execution"
+          description="How WEBFINITY crafts, deploys, and maintains high-performance digital platforms for clients worldwide."
           items={[
             {
-              quote: "Undertow understood that a watch is sold on detail. The site carries the same precision, and enquiries from new markets have nearly tripled.",
-              name: "Julien Moreau",
-              role: "Founder & CEO, Vauclair",
+              quote: "We conduct a thorough analysis of your business goals, target audience, and market positioning before establishing the architectural blueprint.",
+              name: "Phase 01",
+              role: "Discovery & Strategy",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-agency/portrait-smiling-man-with-beard-1600.webp",
               link: {
-                text: "Read the case study",
-                href: "#work"
+                text: "Discuss project",
+                href: "#contact"
               }
             },
             {
-              quote: "Our website finally feels like arriving at the villa. Direct bookings now outpace the agencies for the first time in our history.",
-              name: "Elena Rossi",
-              role: "Owner, Villa Solenne",
+              quote: "Every screen layout, typography scale, and interaction effect is created specifically for your company—never standard off-the-shelf templates.",
+              name: "Phase 02",
+              role: "Bespoke Design & UI",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-agency/portrait-woman-with-curly-hair-1600.webp",
               link: {
-                text: "Read the case study",
-                href: "#work"
+                text: "Discuss project",
+                href: "#contact"
               }
             },
             {
-              quote: "They shipped a complex product site on schedule, with a level of craft our team still points to. Trial signups rose 34% in the first month.",
-              name: "Sophie Lang",
-              role: "Chief Operating Officer, Keel",
+              quote: "We engineer fast, secure, and accessible digital platforms adhering to strict modern software standards and clean codebase architecture.",
+              name: "Phase 03",
+              role: "Custom Web Engineering",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-agency/businesswoman-happy-be-back-work-1600.webp",
               link: {
-                text: "Read the case study",
-                href: "#work"
+                text: "Discuss project",
+                href: "#contact"
               }
             },
             {
-              quote: "Buyers used to browse us on their phone and then drive to a bigger dealer. Now they book a viewing from the car page. Showroom visits are up 41% since launch.",
-              name: "Marcus Hale",
-              role: "Managing Director, Showroom 911",
+              quote: "Exhaustive cross-device validation, speed profiling, accessibility checks, and security audits ensure a flawless initial deployment.",
+              name: "Phase 04",
+              role: "Quality Assurance & Launch",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-agency/side-view-smiley-man-working-desk-1600.webp",
               link: {
-                text: "Read the case study",
-                href: "#work"
+                text: "Discuss project",
+                href: "#contact"
               }
             },
             {
-              quote: "We came for a menu site and left with a brand. Online orders doubled in six weeks, and people tag the burgers with our new name on the wrapper.",
-              name: "Ava Brennan",
-              role: "Co-founder, Stack Shack",
+              quote: "We provide ongoing security monitoring, proactive content updates, speed optimization, and technical support under tailored SLAs.",
+              name: "Phase 05",
+              role: "Ongoing Maintenance & Support",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-agency/front-view-business-woman-suit-1600.webp",
               link: {
-                text: "Read the case study",
-                href: "#work"
+                text: "Discuss project",
+                href: "#contact"
               }
             }
           ]}
           cta={{
-            title: "Be our next story.",
-            text: "Tell us what you are building.",
-            button: "Start a project",
+            title: "Initiate your digital project.",
+            text: "Partner with WEBFINITY for bespoke design, engineering, and maintenance.",
+            button: "Start a Project",
             href: "#contact"
           }}
           dragText="Drag"
@@ -257,16 +257,16 @@ export default function HomePage() {
 
       <div id="contact" data-webild-section="ContactSpotlightRoom" data-webild-section-id="ContactSpotlightRoom-1" data-section="contact" data-scene>
         <ContactSpotlightRoom
-          label="Contact"
-          title="Contact us"
-          description="Tell us about the site you want people to fall into. We reply within one working day."
-          email="hello@undertow.studio"
+          label="CONTACT WEBFINITY"
+          title="Initiate a Project"
+          description="Discuss your project with our team. We reply to inquiries within one business day."
+          email="hello@webfinity.com"
           cta={{
-            text: "Start a project",
-            href: "mailto:hello@undertow.studio"
+            text: "Start a Project",
+            href: "#contact"
           }}
           roomSrc="https://storage.googleapis.com/webild/default/templates/web-design-studio/contact/studio.webp"
-          roomAlt="A dark concrete studio, an iMac on a lit steel desk in the middle of the room"
+          roomAlt="Dark minimalist agency studio with metallic desk and warm ambient lighting"
         />
       </div>
     </>
