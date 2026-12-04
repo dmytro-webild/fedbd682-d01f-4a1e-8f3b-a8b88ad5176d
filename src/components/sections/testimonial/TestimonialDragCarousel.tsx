@@ -1,28 +1,97 @@
 import { useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import MarkerText from "@/components/kit/MarkerText";
 
-type Testimonial = {
-  quote: string;
-  name: string;
-  role: string;
-  imageSrc: string;
-  imageAlt?: string;
-  link?: { text: string; href: string };
+export type ProcessStep = {
+  step: string;
+  title: string;
+  description: string;
 };
 
 type TestimonialDragCarouselProps = {
-  label: string;
-  title: string;
-  description: string;
-  items: Testimonial[];
-  cta: { title: string; text: string; button: string; href: string };
+  label?: string;
+  title?: string;
+  description?: string;
+  items?: ProcessStep[];
+  cta?: { title: string; text: string; button: string; href: string };
   dragText?: string;
 };
 
-const TestimonialDragCarousel = ({ label, title, description, items, cta, dragText = "Drag" }: TestimonialDragCarouselProps) => {
+const defaultSteps: ProcessStep[] = [
+  {
+    step: "01",
+    title: "Tell Us About Your Project",
+    description: "Share your goals, business scope, preferred design direction, and functionality needs via our inquiry form or initial discussion.",
+  },
+  {
+    step: "02",
+    title: "Choose Your Package",
+    description: "Select the package (Starter, Professional, or Premium) that fits your vision and requirements, or request a custom scope.",
+  },
+  {
+    step: "03",
+    title: "Approve Project & Make Deposit",
+    description: "Confirm project terms, timeline, and deliverables, then make your initial deposit to secure your build schedule.",
+  },
+  {
+    step: "04",
+    title: "Design & Development",
+    description: "WEBFINITY crafts custom design layouts and engineers your high-performance, responsive platform with precision.",
+  },
+  {
+    step: "05",
+    title: "Review & Revisions",
+    description: "Review live preview links, provide feedback, and refine design elements until every detail meets your exact standards.",
+  },
+  {
+    step: "06",
+    title: "Final Approval & Remaining Payment",
+    description: "Complete final quality assurance testing, approve the finished website, and settle the remaining balance.",
+  },
+  {
+    step: "07",
+    title: "Website Publication",
+    description: "We launch your website live on your domain, configure performance optimization & SSL, and provide complete post-launch support.",
+  },
+];
+
+const WhatWeNeedCard = () => (
+  <div className="flex h-full flex-col justify-between gap-4">
+    <div className="flex items-center gap-2 text-accent font-mono text-xs uppercase tracking-widest border-b border-white/10 pb-3">
+      <CheckCircle2 className="h-4 w-4 text-accent" />
+      <span>Requirements</span>
+    </div>
+    <h3 className="font-serif text-xl font-bold text-white">What We Need From You</h3>
+    <ul className="space-y-2.5 text-xs text-white/70 leading-relaxed font-sans">
+      <li className="flex items-start gap-2">
+        <span className="text-accent shrink-0">•</span>
+        <span>Text content for your business & services</span>
+      </li>
+      <li className="flex items-start gap-2">
+        <span className="text-accent shrink-0">•</span>
+        <span>Your brand logo (vector or transparent high-res PNG)</span>
+      </li>
+      <li className="flex items-start gap-2">
+        <span className="text-accent shrink-0">•</span>
+        <span>Images & media assets you have the right to use</span>
+      </li>
+      <li className="flex items-start gap-2">
+        <span className="text-accent shrink-0">•</span>
+        <span>Business & contact information (address, phone, email)</span>
+      </li>
+    </ul>
+  </div>
+);
+
+const TestimonialDragCarousel = ({
+  label = "OUR PROCESS",
+  title = "7-Step Execution Process",
+  description = "A structured, transparent workflow from initial concept to live website publication.",
+  items = defaultSteps,
+  dragText = "Drag",
+}: TestimonialDragCarouselProps) => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ dragFree: true, align: "start", containScroll: "trimSnaps" });
   const [progress, setProgress] = useState(0);
   const [canPrev, setCanPrev] = useState(false);
@@ -99,11 +168,11 @@ const TestimonialDragCarousel = ({ label, title, description, items, cta, dragTe
   return (
     <section className="relative overflow-hidden bg-black py-28 text-white md:py-40" aria-label={label}>
       <div className="mx-auto mb-12 flex max-w-[70em] flex-col gap-4 px-6 md:mb-16 md:px-[10vw] md:max-w-none">
-        <p className="text-xs uppercase tracking-[0.25em] text-white/50">{label}</p>
-        <MarkerText as="h2" className="text-platinum font-(family-name:--font-heading) text-[clamp(3rem,7vw,7rem)] leading-[0.9] tracking-tight">
+        <p className="text-xs uppercase tracking-[0.25em] text-accent font-semibold">{label}</p>
+        <MarkerText as="h2" className="text-platinum font-serif text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.95] tracking-tight">
           {title}
         </MarkerText>
-        <p className="max-w-md text-base text-white/60 md:text-lg">{description}</p>
+        <p className="max-w-xl text-base text-white/60 md:text-lg">{description}</p>
       </div>
 
       <div ref={viewportRef} className="cursor-grab overflow-hidden active:cursor-grabbing md:cursor-none">
@@ -113,43 +182,36 @@ const TestimonialDragCarousel = ({ label, title, description, items, cta, dragTe
             whileInView="shown"
             viewport={{ once: true, margin: "0px 0px -10% 0px" }}
             variants={{ hidden: {}, shown: { transition: { staggerChildren: 0.08 } } }}
-            className="flex gap-4 pl-6 md:gap-[1vw] md:pl-[10vw] [&>*:last-child]:mr-6 md:[&>*:last-child]:mr-[10vw]">
-            {items.map((item) => (
-              <motion.article key={item.name} className="relative flex min-h-[28rem] w-[min(24rem,82vw)] shrink-0 select-none flex-col overflow-hidden rounded-[1.5rem] p-8 md:min-h-[max(28vw,24rem)] md:w-[max(26vw,20rem)] md:p-[2.25vw] bg-white/[0.025] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.075),inset_0_0_5vw_rgba(255,255,255,0.05)] bg-[radial-gradient(140%_107%_at_50%_10%,transparent_40%,rgba(255,255,255,0.05)_75%,rgba(255,255,255,0.1)_100%)] transition-colors duration-500 hover:bg-white/[0.05]" variants={card}>
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-position:center] [background-size:5.2vw_5.2vw] [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent),linear-gradient(to_bottom,transparent,#000_10%,#000_90%,transparent)]" />
+            className="flex gap-4 pl-6 md:gap-[1vw] md:pl-[10vw] [&>*:last-child]:mr-6 md:[&>*:last-child]:mr-[10vw]"
+          >
+            {items.map((item, idx) => (
+              <motion.article
+                key={item.step}
+                className="relative flex min-h-[22rem] w-[min(22rem,80vw)] shrink-0 select-none flex-col overflow-hidden rounded-[1.5rem] p-8 md:min-h-[22rem] md:w-[22rem] bg-white/[0.03] border border-white/10 shadow-2xl transition-colors duration-500 hover:border-accent/40 hover:bg-white/[0.05]"
+                variants={card}
+              >
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:2vw_2vw]" />
                 <div className="relative z-10 flex h-full flex-col justify-between gap-6">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="relative size-20 shrink-0 overflow-hidden rounded-full bg-[#111] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.075)] md:size-[5.5vw]">
-                      <img src={item.imageSrc} alt={item.imageAlt ?? item.name} draggable={false} loading="lazy" decoding="async" className="size-full object-cover grayscale-[0.25]" />
-                    </div>
-                    {item.link && (
-                      <a
-                        href={item.link.href}
-                        className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 text-xs text-white/80 transition-colors duration-300 hover:border-white/30 hover:bg-white/10 hover:text-white"
-                      >
-                        {item.link.text}
-                        <ArrowUpRight className="size-3.5" />
-                      </a>
-                    )}
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center justify-center font-mono text-xs font-semibold uppercase tracking-widest text-accent bg-accent/10 border border-accent/30 rounded-full px-3 py-1">
+                      Step {item.step}
+                    </span>
+                    <span className="font-mono text-xs text-white/40">{idx + 1} / {items.length}</span>
                   </div>
-                  <p className="font-(family-name:--font-heading) text-[clamp(1.35rem,1.6vw,1.75rem)] leading-[1.15] text-white/90">“{item.quote}”</p>
-                  <div className="flex flex-col gap-0.5 border-t border-white/10 pt-4">
-                    <p className="text-sm font-medium text-white">{item.name}</p>
-                    <p className="text-sm text-white/50">{item.role}</p>
+                  <div className="space-y-3">
+                    <h3 className="font-serif text-xl font-bold text-white leading-tight">{item.title}</h3>
+                    <p className="text-xs text-white/65 leading-relaxed font-sans">{item.description}</p>
                   </div>
                 </div>
               </motion.article>
             ))}
 
-            <motion.article className="relative flex min-h-[28rem] w-[min(24rem,82vw)] shrink-0 select-none flex-col overflow-hidden rounded-[1.5rem] p-8 md:min-h-[max(28vw,24rem)] md:w-[max(26vw,20rem)] md:p-[2.25vw] bg-white/[0.025] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.075),inset_0_0_5vw_rgba(255,255,255,0.05)] bg-[radial-gradient(140%_107%_at_50%_10%,transparent_40%,rgba(255,255,255,0.05)_75%,rgba(255,255,255,0.1)_100%)] transition-colors duration-500 hover:bg-white/[0.05]" variants={card}>
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-position:center] [background-size:5.2vw_5.2vw] [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent),linear-gradient(to_bottom,transparent,#000_10%,#000_90%,transparent)]" />
-              <div className="relative z-10 flex h-full flex-col items-center justify-center gap-3 text-center">
-                <h3 className="text-platinum font-(family-name:--font-heading) text-[clamp(1.75rem,2.2vw,2.5rem)] leading-[1.05]">{cta.title}</h3>
-                <p className="text-sm text-white/55">{cta.text}</p>
-                <a href={cta.href} className="mt-4 rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-transform duration-300 hover:scale-[1.04]">
-                  {cta.button}
-                </a>
-              </div>
+            {/* What We Need Card */}
+            <motion.article
+              className="relative flex min-h-[22rem] w-[min(22rem,80vw)] shrink-0 select-none flex-col overflow-hidden rounded-[1.5rem] p-8 md:min-h-[22rem] md:w-[24rem] bg-accent/5 border border-accent/30 shadow-2xl transition-colors duration-500 hover:bg-accent/10"
+              variants={card}
+            >
+              <WhatWeNeedCard />
             </motion.article>
           </motion.div>
         </div>
@@ -157,7 +219,7 @@ const TestimonialDragCarousel = ({ label, title, description, items, cta, dragTe
 
       <div className="mt-10 flex items-center justify-between gap-8 px-6 md:px-[10vw]">
         <div className="h-px w-full max-w-xs overflow-hidden bg-white/15">
-          <div className="h-full origin-left bg-white" style={{ transform: `scaleX(${Math.max(progress, 0.04)})` }} />
+          <div className="h-full origin-left bg-accent" style={{ transform: `scaleX(${Math.max(progress, 0.04)})` }} />
         </div>
         <div className="flex gap-2">
           {[
@@ -181,7 +243,7 @@ const TestimonialDragCarousel = ({ label, title, description, items, cta, dragTe
       <div
         ref={cursorRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-50 flex size-20 items-center justify-center rounded-full bg-white/90 text-xs font-medium uppercase tracking-[0.2em] text-black opacity-0 backdrop-blur-sm transition-opacity duration-300"
+        className="pointer-events-none fixed left-0 top-0 z-50 flex size-20 items-center justify-center rounded-full bg-accent/90 text-xs font-semibold uppercase tracking-[0.2em] text-black opacity-0 backdrop-blur-sm transition-opacity duration-300"
       >
         {dragText}
       </div>
