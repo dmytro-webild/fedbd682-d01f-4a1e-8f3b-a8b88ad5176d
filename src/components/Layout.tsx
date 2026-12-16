@@ -264,7 +264,7 @@ export default function Layout() {
               </a>
               <a href="https://www.webfinity.com" className="flex items-center gap-2 hover:text-accent transition-colors">
                 <Globe className="h-3.5 w-3.5 text-accent shrink-0" />
-                <span>www.webfinity.com</span>
+                <span>www.webfinity.ma</span>
               </a>
               <div className="pt-2 flex flex-col gap-2 border-t border-border/30">
                 <a href="tel:+13156120994" className="flex items-center justify-between hover:text-accent transition-colors">
