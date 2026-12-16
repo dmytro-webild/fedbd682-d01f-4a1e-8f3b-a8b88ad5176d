@@ -178,9 +178,9 @@ const ContactSpotlightRoom = ({
 
               <div className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-accent/50 transition-colors">
                 <span className="text-white/40 uppercase text-[10px] block mb-1">Official Website</span>
-                <a href="https://www.webfinity.com" className="text-sm font-sans font-medium text-accent hover:underline flex items-center gap-2">
+                <a href="https://www.webfinity.ma" className="text-sm font-sans font-medium text-accent hover:underline flex items-center gap-2">
                   <Globe className="h-4 w-4" />
-                  www.webfinity.com
+                  www.webfinity.ma
                 </a>
               </div>
 
