@@ -182,9 +182,9 @@ export default function Layout() {
                 </Link>
               ))}
               <div className="pt-4 flex flex-col gap-3 text-xs text-foreground/60">
-                <a href="mailto:hello@webfinity.com" className="flex items-center gap-2 hover:text-accent">
+                <a href="mailto:hello@webfinity.ma" className="flex items-center gap-2 hover:text-accent">
                   <Mail className="h-4 w-4 text-accent" />
-                  hello@webfinity.com
+                  hello@webfinity.ma
                 </a>
                 <a href="tel:+13156120994" className="flex items-center gap-2 hover:text-accent">
                   <Phone className="h-4 w-4 text-accent" />
@@ -258,7 +258,7 @@ export default function Layout() {
           <div className="md:col-span-3 flex flex-col gap-3">
             <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Contact Data</h4>
             <div className="flex flex-col gap-2.5 text-xs text-foreground/75 mt-1">
-              <a href="mailto:hello@webfinity.com" className="flex items-center gap-2 hover:text-accent transition-colors">
+              <a href="mailto:hello@webfinity.ma" className="flex items-center gap-2 hover:text-accent transition-colors">
                 <Mail className="h-3.5 w-3.5 text-accent shrink-0" />
                 <span>hello@webfinity.ma</span>
               </a>
