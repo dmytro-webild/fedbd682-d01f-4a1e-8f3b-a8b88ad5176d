@@ -262,7 +262,7 @@ export default function Layout() {
                 <Mail className="h-3.5 w-3.5 text-accent shrink-0" />
                 <span>hello@webfinity.ma</span>
               </a>
-              <a href="https://www.webfinity.com" className="flex items-center gap-2 hover:text-accent transition-colors">
+              <a href="https://www.webfinity.ma" className="flex items-center gap-2 hover:text-accent transition-colors">
                 <Globe className="h-3.5 w-3.5 text-accent shrink-0" />
                 <span>www.webfinity.ma</span>
               </a>
