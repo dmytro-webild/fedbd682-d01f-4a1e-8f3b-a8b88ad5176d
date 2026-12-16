@@ -7,7 +7,7 @@ export default function ContactPage() {
         label="CONTACT WEBFINITY"
         title="Initiate a Project"
         description="Discuss your project with Webfinity."
-        email="hello@webfinity.com"
+        email="hello@webfinity.ma"
         roomSrc="https://storage.googleapis.com/webild/default/templates/web-design-studio/contact/studio.webp"
         roomAlt="Dark minimalist agency studio with metallic desk and warm ambient lighting"
       />
